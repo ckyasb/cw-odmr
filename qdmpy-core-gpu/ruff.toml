@@ -1,0 +1,137 @@
+line-length = 100
+extend-exclude = ["docs/tutorials/.archive"]  # archived notebooks are not maintained
+
+[format]
+# ruff 0.16 formats Markdown code blocks by default; docs, proposals and reviews
+# quote code as written, so keep the formatter on Python and notebooks.
+exclude = ["*.md"]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "B",    # flake8-bugbear
+    "I",    # isort
+    "N",    # pep8-naming
+    "Q",    # flake8-quotes
+    "S",    # flake8-bandit
+    "D",    # pydocstyle
+    "C90",  # mccabe complexity
+    "ANN",  # Type annotations
+    "UP",   # pyupgrade
+    "RUF",  # Ruff-specific rules
+    "PT",   # pytest
+    "ERA",  # eradicate
+    "TRY",  # tryceratops
+    "SIM",  # simplify
+    "RET",  # flake8-return
+    "ARG",  # flake8-unused-arguments
+    "PL",   # Pylint
+    "A",    # flake8-builtins
+    "G",    # flake8-logging-format
+    "PIE",  # flake8-pie
+    "T20",  # flake8-print
+]
+
+ignore = [
+    "D203",    # one-blank-line-before-class (conflicts with no-blank-line-before-class)
+    "D213",    # multi-line-summary-second-line (conflicts with multi-line-summary-first-line)
+    "COM812",  # Avoid conflicts with formatter
+    "Q000",    # Avoid conflicts with formatter quote style
+    "Q003",    # Avoid conflicts with formatter quote style
+    # Scientific Python conventions
+    "PLC0415", # import-outside-toplevel: lazy imports are intentional (circular deps, optional heavy deps)
+    "PLC2401", # non-ASCII variable names: Greek letters (γ, µ) are standard in physics code
+    "RUF002",  # ambiguous-unicode-character-docstring: physics symbols (µT, γ, etc.) are intentional
+    "RUF003",  # ambiguous-unicode-character-comment: same as above
+    "TRY003",  # long exception messages: inline messages are fine for scientific code
+    "PLR0913", # too-many-arguments: factory/analysis functions legitimately have many params
+    "PLR2004", # magic-value-comparison: domain constants (2 polarities, 3 hyperfine dips) are self-documenting
+]
+
+[lint.per-file-ignores]
+"tests/**" = [
+    # Docstrings - not needed in tests
+    "D100", "D101", "D102", "D103", "D104", "D105", "D107", "D205", "D414", "D415",
+    # Type annotations - less critical in tests
+    "ANN001", "ANN002", "ANN003", "ANN101", "ANN201", "ANN202", "ANN204", "ANN401",
+    # Test-specific patterns
+    "S101",   # assert
+    "S108",   # probable insecure temp file usage
+    "PT015", "PT011", "PT009", "PT012",  # pytest assertions
+    "B011",   # assert False
+    "B017",   # pytest.raises with bare Exception - sometimes intentional in tests
+    "B018",   # useless expression - sometimes used for coverage
+    # Magic values and constants in test data
+    "PLR2004",  # magic-value-comparison
+    # Variable naming in tests
+    "N806", "N803", "N802", "N817",  # non-lowercase / alias naming
+    # Exception handling is less critical in tests
+    "TRY003", "B904", "TRY300", "TRY301",
+    # Unused arguments in test fixtures
+    "ARG001", "ARG002", "ARG005",
+    # Print statements during debugging
+    "T201",
+    # Complexity - tests can be more complex for data setup
+    "C901", "PLR0912", "PLR0913", "PLR0915",
+    # Style relaxations
+    "ERA001",   # commented-out code is common in tests
+    "RUF059",   # unused lambda arg
+    "SIM117",   # nested with
+    "E501",     # long lines - test messages can be verbose
+    "F841",     # unused variable
+    "PT006",    # pytest parametrize wrong type
+    "PLR0917",  # helpers and fixtures; pytest injects fixtures by name anyway
+]
+"**/__init__.py" = ["F401", "E402", "RUF022"]  # Ignore unused imports, import order, and unsorted __all__ (grouped by category)
+"scripts/**" = [
+    "D100", "D101", "D102", "D103", "D104", "D107",  # docstrings optional in scripts
+    "ANN001", "ANN002", "ANN201", "ANN202",            # type annotations optional in scripts
+    "N806",                                             # uppercase vars (physics notation)
+    "S101", "S112",                                    # security relaxations for scripts
+    "T201",                                            # print allowed in scripts
+    "C901", "PLR0912", "PLR0915",                      # complexity ok in scripts
+    "ERA001",                                          # commented-out code ok in scripts
+    "E501",                                            # long lines ok in scripts
+    "RUF001",                                          # unicode symbols (×) ok in bench scripts
+    "ARG001", "ARG002",                                # unused args ok in benchmark harnesses
+]
+"examples/**" = [
+    "D100", "D101", "D102", "D103", "D104", "D107",  # docstrings optional in examples
+    "ANN001", "ANN002", "ANN201", "ANN202",            # type annotations optional in examples
+    "N806",                                             # uppercase vars (physics notation)
+    "S101", "S112",                                    # security relaxations for examples
+    "T201",                                            # print allowed in examples
+    "C901", "PLR0912", "PLR0915",                      # complexity ok in examples
+    "ERA001",                                          # commented-out code ok in examples
+    "E501",                                            # long lines ok in examples
+]
+# Physics/math files use uppercase variables (X, Y, Fx, Fy, H, F) as standard mathematical notation
+"src/qdmpy/field_processing.py" = ["N806"]
+"src/qdmpy/magnetic_map.py" = ["N806"]
+"src/qdmpy/fitting/models.py" = ["N806"]
+"src/qdmpy/fitting/guess.py" = ["N806"]
+"src/qdmpy/fitting/guesser.py" = ["N806"]
+"src/qdmpy/testing.py" = ["N806"]  # H, W, B_BIAS_T are physics/image dimension variables
+"*.ipynb" = [
+    "T201",    # print is how notebooks show results
+    "E402",    # imports follow explanatory markdown cells
+    "ERA001",  # commented-out alternatives are teaching material
+    "D100", "D101", "D102", "D103", "D107",  # docstrings optional in notebooks
+    "N816",    # mixed-case globals mirror physics notation
+    "F404", "I002",  # no `from __future__` convention in notebooks
+]
+
+[lint.pydocstyle]
+convention = "google"
+
+[lint.isort]
+required-imports = ["from __future__ import annotations"]
+
+[lint.flake8-quotes]
+docstring-quotes = "double"
+inline-quotes = "double"
+
+[lint.mccabe]
+max-complexity = 10

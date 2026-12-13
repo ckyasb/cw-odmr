@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# CMake / CUDA build artifacts
+build/
+**/build/
+*.so
+*.dll
+*.dylib
+*.o
+*.a
+*.ncu-rep
+*.nsys-rep
+*.sqlite
+*.prof
+
+# Raw experimental datasets & large binaries (kept out of git)
+raw/
+data/
+*.tif
+*.tiff
+*.mat
+*.7z
+*.npy
+*.npz
+!qdmpy-core-gpu/reference_data/*.npz
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

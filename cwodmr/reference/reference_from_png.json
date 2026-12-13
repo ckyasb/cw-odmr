@@ -1,0 +1,17 @@
+{"source": "annotation boxes of raw/CW_ODMR_live_loop_XXX.png (transcribed)",
+ "freq_start_MHz": 2800.0, "freq_stop_MHz": 2940.0, "n_points": 50,
+ "loops": {
+  "1":  {"run_time_s": 20.2,  "peak_MHz": 2870.322, "depth_pct": 15.696, "fwhm_MHz": 13.273},
+  "2":  {"run_time_s": 31.9,  "peak_MHz": 2870.062, "depth_pct": 15.349, "fwhm_MHz": 14.725},
+  "3":  {"run_time_s": 43.1,  "peak_MHz": 2869.930, "depth_pct": 15.211, "fwhm_MHz": 14.901},
+  "4":  {"run_time_s": 54.5,  "peak_MHz": 2869.855, "depth_pct": 15.178, "fwhm_MHz": 15.089},
+  "5":  {"run_time_s": 65.8,  "peak_MHz": 2869.895, "depth_pct": 15.074, "fwhm_MHz": 15.304},
+  "6":  {"run_time_s": 77.1,  "peak_MHz": 2869.898, "depth_pct": 15.033, "fwhm_MHz": 15.348},
+  "7":  {"run_time_s": 88.5,  "peak_MHz": 2869.895, "depth_pct": 15.010, "fwhm_MHz": 15.383},
+  "8":  {"run_time_s": 99.9,  "peak_MHz": 2869.922, "depth_pct": 15.001, "fwhm_MHz": 15.499},
+  "9":  {"run_time_s": 111.2, "peak_MHz": 2869.891, "depth_pct": 15.038, "fwhm_MHz": 15.386},
+  "10": {"run_time_s": 122.6, "peak_MHz": 2869.868, "depth_pct": 15.004, "fwhm_MHz": 15.556},
+  "11": {"run_time_s": 134.5, "peak_MHz": 2869.868, "depth_pct": 14.985, "fwhm_MHz": 15.620},
+  "12": {"run_time_s": 145.6, "peak_MHz": 2869.861, "depth_pct": 14.980, "fwhm_MHz": 15.647},
+  "13": {"run_time_s": 157.3, "peak_MHz": 2869.854, "depth_pct": 14.978, "fwhm_MHz": 15.713}
+ }}

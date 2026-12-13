@@ -1,0 +1,124 @@
+[project]
+name = "qdmpy-core"
+version = "0.1.1"
+description = "A python package for calculating magnetic maps from ODMR spectra measured on a quantum diamond microscope"
+requires-python = ">=3.13"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Mike Volk", email = "volkmike@pm.me"}
+]
+dependencies = [
+    # numerical core
+    "numpy>=2.5,<3.0", # upper bound: numba pins the numpy ABI it supports
+    "scipy>=1.18",
+    "xarray>=2026.7.0",
+    "numba>=0.67",
+    # data I/O
+    "mat73>=0.65",
+    "h5py>=3.16",
+    # visualization
+    "matplotlib>=3.11",
+    # magnetic dipole fitting
+    "pypole",
+    # settings & validation
+    "pydantic-settings>=2.15",
+    # logging
+    "loguru>=0.7.3",
+    "tomli>=2.4.0",
+]
+
+[project.optional-dependencies]
+# Architecture-independent GPU fitting (QEP-069): TorchBackend runs on
+# CUDA, Apple-silicon MPS, and CPU. Install with `uv sync --extra gpu`.
+gpu = [
+    "torch>=2.4",
+]
+# CUDA-only gpufit backend. pyGpufit is not published on PyPI, so it is
+# resolved from the wheels vendored in src/pyGpufit/ via [tool.uv.sources].
+# This only works from a checkout with uv; a plain `pip install` cannot see
+# those sources. Every `import pygpufit` in the package is guarded, so
+# omitting this extra leaves the scipy and torch backends fully functional.
+gpufit = [
+    "pygpufit",
+]
+
+[project.urls]
+Documentation = "https://mikevolk.github.io/qdmpy-core"
+Homepage = "https://mikevolk.github.io/qdmpy-core"
+Repository = "https://github.com/MikeVolk/qdmpy-core"
+
+
+[tool.uv.sources]
+pygpufit = [
+    { path = "src/pyGpufit/win/pyGpufit-1.2.0-py2.py3-none-any.whl", marker = "sys_platform == 'win32'" },
+    { path = "src/pyGpufit/linux/pygpufit-1.3.0-py2.py3-none-any.whl", marker = "sys_platform != 'win32'" },
+]
+# pypole = { path = "../pypole", editable = true }  # uncomment for local dev
+
+[dependency-groups]
+test = [
+    "pytest>=8.3.5",
+    "pytest-cov>=6.0.0",
+]
+docs = [
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.7.7",
+    "mkdocstrings>=0.29.0",
+    "mkdocstrings-python>=1.16.8",
+    "mkdocs-jupyter>=0.25.1",
+]
+dev = [
+    "jupyterlab>=4.3.1",
+    "ruff>=0.16.8",
+    "ty>=0.0.82",
+    {include-group = "test"},
+    {include-group = "docs"},
+    "hypothesis>=6.151.9",
+    "pre-commit>=4.5.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -v --strict-markers --cov=qdmpy --cov-report=term-missing --no-cov-on-fail"
+# pytest's defaults are replaced, not extended, so they are restated here.
+norecursedirs = [
+    "*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}",
+    "output",
+]
+# Every marker here is applied to at least one test, and tests/test_markers.py
+# asserts that stays true in both directions. Until QEP-TEST-001 all eleven were
+# registered and none was ever applied, so every documented `-m` command
+# silently selected zero tests.
+#
+# Two were dropped rather than applied: `validation` described comparison
+# against the pre-overhaul codebase, a migration that finished (see QEP-031),
+# and `performance` described benchmarks, which live in scripts/ and are outside
+# testpaths. Neither could ever select a test.
+markers = [
+    "unit: isolated test of one component; the default for everything outside tests/integration/",
+    "integration: needs a real GPU or a real dataset, so it is gated and skips by default",
+    "slow: slow once its GPU/real-data gate opens -- nothing in the unit suite is slow",
+    "data_loading: MATLAB/NPZ/QDM loading and the ODMRData container",
+    "processing: the ODMR processor pipeline, folding and validation",
+    "fitting: models, guessing, constraints, backends and FitResult",
+    "magnetic_fields: B111, field processing, reconstruction and source fitting",
+    "binning: pixel binning specifically (class-level, inside the processor tests)",
+    "requires_real_data: needs data under tests/data/, which is gitignored and machine-local",
+]
+
+[tool.coverage.report]
+fail_under = 80
+exclude_lines = ['if TYPE_CHECKING:', 'pragma: no cover']
+
+[project.scripts]
+qdmpy = "qdmpy.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.ty.analysis]
+# torch is the optional `gpu` extra and pygpufit the optional `gpufit` extra:
+# both are unresolved in a plain `uv sync` and present with their extra.
+allowed-unresolved-imports = ["torch", "torch.**", "pygpufit", "pygpufit.**"]
